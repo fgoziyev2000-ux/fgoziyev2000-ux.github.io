@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farrux Goziyev | Full-stack Developer</title>
+  <meta name="description" content="Farrux Goziyev — 15 yoshli Full-stack dasturchi. React, TypeScript, Node.js. Guliston, Sirdaryo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23050605'/><text x='50%25' y='58%25' text-anchor='middle' font-family='monospace' font-weight='800' font-size='30' fill='%2339ff88'>FG</text></svg>" />
+</head>
+<body>
+  <canvas id="grid-bg" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-text"><span class="g">&gt;</span> <span id="loader-type"></span><span class="caret">_</span></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#home" class="logo" aria-label="Farrux Goziyev">
+      <span class="logo-bracket">[</span>FG<span class="logo-dot">.</span>dev<span class="logo-bracket">]</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active" data-i18n="nav.home">Bosh sahifa</a>
+      <a href="#about" class="nav-link" data-i18n="nav.about">Men haqimda</a>
+      <a href="#skills" class="nav-link" data-i18n="nav.skills">Ko'nikmalar</a>
+      <a href="#projects" class="nav-link" data-i18n="nav.projects">Loyihalar</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.contact">Aloqa</a>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Til / Language">
+      <span class="lang-pill" aria-hidden="true"></span>
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="status reveal"><span class="pulse"></span><span data-i18n="hero.status">Yangi loyihalarga ochiqman</span></div>
+        <p class="hero-hi reveal" data-i18n="hero.hi">Salom, men</p>
+        <h1 class="hero-name reveal">
+          <span class="glitch" data-text="Farrux">Farrux</span><br />
+          <span class="outline">Goziyev</span>
+        </h1>
+        <div class="hero-role reveal">
+          <span class="g">~/</span><span id="typed"></span><span class="caret">|</span>
+        </div>
+        <p class="hero-desc reveal" data-i18n="hero.desc">15 yoshli dasturchi. Zamonaviy, tez va chiroyli veb-ilovalar yarataman — frontenddan backendgacha.</p>
+        <div class="hero-btns reveal">
+          <a href="#projects" class="btn btn-primary magnetic"><span data-i18n="hero.btn1">Loyihalarni ko'rish</span> <span class="arrow">→</span></a>
+          <a href="#contact" class="btn btn-ghost magnetic" data-i18n="hero.btn2">Bog'lanish</a>
+        </div>
+      </div>
+
+      <div class="hero-right reveal">
+        <div class="terminal tilt">
+          <div class="term-head">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot gr"></span>
+            <span class="term-title">farrux.json</span>
+          </div>
+<pre class="term-body"><code>{
+  <span class="k">"name"</span>: <span class="s">"Farrux Goziyev"</span>,
+  <span class="k">"age"</span>: <span class="n">15</span>,
+  <span class="k">"city"</span>: <span class="s">"Guliston, Sirdaryo"</span>,
+  <span class="k">"school"</span>: <span class="s">"IT Live Academy"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"React"</span>, <span class="s">"TS"</span>, <span class="s">"Node"</span>],
+  <span class="k">"goal"</span>: <span class="s" id="term-goal">"Senior Developer 🚀"</span>,
+  <span class="k">"coffee"</span>: <span class="b">false</span>
+}</code></pre>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <span class="chip c1">React</span>
+          <span class="chip c2">Node.js</span>
+          <span class="chip c3">TypeScript</span>
+          <span class="chip c4">Git</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="scroll"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Tailwind</span><i>✦</i><span>Node.js</span><i>✦</i><span>Fastify</span><i>✦</i><span>Prisma</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Git</span><i>✦</i><span>Vercel</span><i>✦</i>
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>Tailwind</span><i>✦</i><span>Node.js</span><i>✦</i><span>Fastify</span><i>✦</i><span>Prisma</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Git</span><i>✦</i><span>Vercel</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 data-i18n="about.title">Men haqimda</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h3 data-i18n="about.storyTitle">Mening hikoyam</h3>
+          <p data-i18n="about.p1">Men Farrux — Sirdaryo viloyati, Guliston shahridan 15 yoshli dasturchiman. IT Live Academy'da dasturlashni o'rganib, real loyihalar ustida ishlab kelmoqdaman.</p>
+          <p data-i18n="about.p2">Saytning ko'rinishidan tortib server va ma'lumotlar bazasigacha — butun tizimni o'zim quraman. Ishlashda zamonaviy AI vositalaridan (Claude Code) foydalanaman, bu menga tezroq o'rganish va sifatliroq kod yozishga yordam beradi.</p>
+          <p data-i18n="about.p3">Maqsadim — katta, tajribali dasturchi bo'lish va millionlab odamlar foydalanadigan mahsulotlar yaratish.</p>
+
+          <div class="stats">
+            <div class="stat"><b class="counter" data-to="15">0</b><span data-i18n="about.s1">yosh</span></div>
+            <div class="stat"><b class="counter" data-to="12" data-suffix="+">0</b><span data-i18n="about.s2">texnologiya</span></div>
+            <div class="stat"><b class="counter" data-to="1" data-suffix="+">0</b><span data-i18n="about.s3">katta loyiha</span></div>
+          </div>
+        </div>
+
+        <div class="about-cards">
+          <div class="info-card reveal tilt">
+            <span class="ic">◉</span>
+            <small data-i18n="about.k1">Ism-familiya</small>
+            <strong>Farrux Goziyev</strong>
+          </div>
+          <div class="info-card reveal tilt">
+            <span class="ic">◷</span>
+            <small data-i18n="about.k2">Yosh</small>
+            <strong data-i18n="about.v2">15 yosh</strong>
+          </div>
+          <div class="info-card reveal tilt">
+            <span class="ic">⌖</span>
+            <small data-i18n="about.k3">Joylashuv</small>
+            <strong data-i18n="about.v3">Guliston, Sirdaryo</strong>
+          </div>
+          <div class="info-card reveal tilt">
+            <span class="ic">⌘</span>
+            <small data-i18n="about.k4">O'quv markaz</small>
+            <strong>IT Live Academy</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-date" data-i18n="about.tlDate">Hozirda</span>
+          <h4>IT Live Academy</h4>
+          <p data-i18n="about.tlText">Dasturlash asoslari, veb-texnologiyalar va amaliy loyihalar. Har kuni yangi narsa o'rganaman.</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-date" data-i18n="about.tl2Date">Keyingi qadam</span>
+          <h4 data-i18n="about.tl2Title">Senior Developer</h4>
+          <p data-i18n="about.tl2Text">Katta jamoada ishlash, murakkab tizimlar qurish va o'z mahsulotimni yaratish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 data-i18n="skills.title">Ko'nikmalar</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box reveal">
+          <h3><span class="g">&lt;/&gt;</span> Frontend</h3>
+          <div class="skill"><div class="skill-top"><span>HTML &amp; CSS</span><span class="pct" data-p="90">0%</span></div><div class="bar"><i data-p="90"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>JavaScript</span><span class="pct" data-p="80">0%</span></div><div class="bar"><i data-p="80"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>TypeScript</span><span class="pct" data-p="70">0%</span></div><div class="bar"><i data-p="70"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>React</span><span class="pct" data-p="80">0%</span></div><div class="bar"><i data-p="80"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Tailwind CSS</span><span class="pct" data-p="85">0%</span></div><div class="bar"><i data-p="85"></i></div></div>
+        </div>
+
+        <div class="skill-box reveal">
+          <h3><span class="g">{ }</span> Backend</h3>
+          <div class="skill"><div class="skill-top"><span>Node.js</span><span class="pct" data-p="75">0%</span></div><div class="bar"><i data-p="75"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Fastify / REST API</span><span class="pct" data-p="70">0%</span></div><div class="bar"><i data-p="70"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Prisma ORM</span><span class="pct" data-p="70">0%</span></div><div class="bar"><i data-p="70"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>SQLite / PostgreSQL</span><span class="pct" data-p="65">0%</span></div><div class="bar"><i data-p="65"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>JWT Auth</span><span class="pct" data-p="70">0%</span></div><div class="bar"><i data-p="70"></i></div></div>
+        </div>
+
+        <div class="skill-box reveal">
+          <h3><span class="g">$_</span> <span data-i18n="skills.tools">Vositalar</span></h3>
+          <div class="skill"><div class="skill-top"><span>Git &amp; GitHub</span><span class="pct" data-p="80">0%</span></div><div class="bar"><i data-p="80"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Vercel / Render</span><span class="pct" data-p="70">0%</span></div><div class="bar"><i data-p="70"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Vite</span><span class="pct" data-p="75">0%</span></div><div class="bar"><i data-p="75"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>Claude Code (AI)</span><span class="pct" data-p="90">0%</span></div><div class="bar"><i data-p="90"></i></div></div>
+          <div class="skill"><div class="skill-top"><span>SEO</span><span class="pct" data-p="60">0%</span></div><div class="bar"><i data-p="60"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 data-i18n="projects.title">Loyihalar</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <article class="project reveal">
+        <div class="project-visual tilt">
+          <div class="mock">
+            <div class="mock-bar"><span></span><span></span><span></span><em>sharshara.uz</em></div>
+            <div class="mock-body">
+              <div class="mock-title">SHARSHARA<span class="g">.UZ</span></div>
+              <div class="mock-row"><i></i><i></i><i></i></div>
+              <div class="mock-row small"><i></i><i></i><i></i><i></i></div>
+              <div class="mock-order"><span data-i18n="projects.mockOrder">Buyurtma #128 — Oshxonada</span><b></b></div>
+            </div>
+          </div>
+          <span class="project-tag">01</span>
+        </div>
+
+        <div class="project-info">
+          <h3>SHARSHARA.UZ</h3>
+          <p class="project-sub" data-i18n="projects.p1sub">Restoran uchun to'liq operatsion tizim</p>
+          <p data-i18n="projects.p1desc">Milliy taomlar restorani uchun mijozlar sayti, admin va oshxona paneli hamda kuryer ilovasi — hammasi bitta tizimda.</p>
+          <ul class="features">
+            <li data-i18n="projects.f1">Onlayn menyu va buyurtma berish</li>
+            <li data-i18n="projects.f2">Admin va oshxona boshqaruv paneli</li>
+            <li data-i18n="projects.f3">Kuryerlar uchun alohida ilova</li>
+            <li data-i18n="projects.f4">JWT orqali xavfsiz kirish</li>
+            <li data-i18n="projects.f5">SEO va production'ga tayyor (Vercel + Render)</li>
+          </ul>
+          <div class="tags">
+            <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>Node.js</span><span>Fastify</span><span>Prisma</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/fgoziyev2000-ux/sharshara" target="_blank" rel="noopener" class="btn btn-ghost small">GitHub ↗</a>
+            <a href="https://sharshara.vercel.app" target="_blank" rel="noopener" class="btn btn-primary small" data-i18n="projects.demo">Demo ko'rish ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="soon reveal">
+        <span class="caret">_</span> <span data-i18n="projects.soon">Yangi loyihalar tez orada...</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 data-i18n="contact.title">Aloqa</h2>
+        <span class="sec-line"></span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <h3 class="big" data-i18n="contact.big">Keling, birga nimadir yaratamiz!</h3>
+          <p data-i18n="contact.text">Loyiha, taklif yoki shunchaki savolingiz bo'lsa — yozing. Albatta javob beraman.</p>
+
+          <div class="links">
+            <a class="link-card magnetic" href="https://t.me/F777ZZZF" target="_blank" rel="noopener">
+              <span class="lc-ic">✈</span><span><small>Telegram</small><b>@F777ZZZF</b></span>
+            </a>
+            <a class="link-card magnetic" href="https://instagram.com/asaexsg" target="_blank" rel="noopener">
+              <span class="lc-ic">◎</span><span><small>Instagram</small><b>@asaexsg</b></span>
+            </a>
+            <a class="link-card magnetic" href="https://github.com/fgoziyev2000-ux" target="_blank" rel="noopener">
+              <span class="lc-ic">⌥</span><span><small>GitHub</small><b>fgoziyev2000-ux</b></span>
+            </a>
+            <a class="link-card magnetic" href="mailto:fgoziyev2000@gmail.com">
+              <span class="lc-ic">@</span><span><small>Email</small><b>fgoziyev2000@gmail.com</b></span>
+            </a>
+            <a class="link-card magnetic" href="tel:+998953222267">
+              <span class="lc-ic">☏</span><span><small data-i18n="contact.phone">Telefon</small><b>+998 95 322 22 67</b></span>
+            </a>
+            <div class="link-card">
+              <span class="lc-ic">⌖</span><span><small data-i18n="contact.addr">Manzil</small><b data-i18n="about.v3">Guliston, Sirdaryo</b></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="form">
+          <div class="field">
+            <input type="text" id="f-name" required placeholder=" " />
+            <label for="f-name" data-i18n="contact.fName">Ismingiz</label>
+          </div>
+          <div class="field">
+            <input type="text" id="f-contact" required placeholder=" " />
+            <label for="f-contact" data-i18n="contact.fContact">Telefon yoki Telegram</label>
+          </div>
+          <div class="field">
+            <textarea id="f-msg" rows="5" required placeholder=" "></textarea>
+            <label for="f-msg" data-i18n="contact.fMsg">Xabaringiz</label>
+          </div>
+          <button type="submit" class="btn btn-primary full magnetic"><span data-i18n="contact.send">Yuborish</span> <span class="arrow">→</span></button>
+          <p class="form-note" data-i18n="contact.note">Xabar email orqali yuboriladi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Farrux Goziyev.</span>
+    <span data-i18n="footer.made">Kod va ❤ bilan yaratilgan</span>
+    <a href="#home" class="to-top" aria-label="Top">↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
