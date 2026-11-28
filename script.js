@@ -20,7 +20,7 @@ const I18N = {
     "projects.p1desc": "Milliy taomlar restorani uchun mijozlar sayti, admin va oshxona paneli hamda kuryer ilovasi — hammasi bitta tizimda.",
     "projects.f1": "Onlayn menyu va buyurtma berish", "projects.f2": "Admin va oshxona boshqaruv paneli", "projects.f3": "Kuryerlar uchun alohida ilova",
     "projects.f4": "JWT orqali xavfsiz kirish", "projects.f5": "SEO va production'ga tayyor (Vercel + Render)",
-    "projects.demo": "Demo tez orada",
+    "projects.demo": "Demo ko'rish ↗",
     "projects.p2sub": "Musiqa topish va saqlash uchun Telegram bot", "projects.p2desc": "Sevimli qo'shiqlaringizni topib, saqlab qo'yadigan Telegram bot. Hammasi Telegram ichida — hech qanday ilova o'rnatish shart emas.", "projects.p2f1": "Qo'shiqni nomi bo'yicha qidirish", "projects.p2f2": "Musiqalarni saqlab qo'yish", "projects.p2f3": "Telegram ichida tez va qulay ishlaydi", "projects.p2tag": "Musiqa", "projects.p2open": "Botni ochish ↗", "projects.soon": "Yangi loyihalar tez orada...",
     "contact.title": "Aloqa", "contact.big": "Keling, birga nimadir yaratamiz!",
     "contact.text": "Loyiha, taklif yoki shunchaki savolingiz bo'lsa — yozing. Albatta javob beraman.",
@@ -54,7 +54,7 @@ const I18N = {
     "projects.p1desc": "Сайт для клиентов ресторана национальной кухни, панель администратора и кухни, а также приложение для курьеров — всё в одной системе.",
     "projects.f1": "Онлайн-меню и оформление заказа", "projects.f2": "Панель управления для админа и кухни", "projects.f3": "Отдельное приложение для курьеров",
     "projects.f4": "Безопасный вход через JWT", "projects.f5": "SEO и готовность к продакшену (Vercel + Render)",
-    "projects.demo": "Демо скоро",
+    "projects.demo": "Смотреть демо ↗",
     "projects.p2sub": "Telegram-бот для поиска и сохранения музыки", "projects.p2desc": "Telegram-бот, который находит и сохраняет ваши любимые песни. Всё внутри Telegram — ничего устанавливать не нужно.", "projects.p2f1": "Поиск песни по названию", "projects.p2f2": "Сохранение музыки", "projects.p2f3": "Быстро и удобно работает прямо в Telegram", "projects.p2tag": "Музыка", "projects.p2open": "Открыть бота ↗", "projects.soon": "Новые проекты скоро...",
     "contact.title": "Контакты", "contact.big": "Давайте создадим что-то вместе!",
     "contact.text": "Есть проект, предложение или просто вопрос — пишите. Обязательно отвечу.",
@@ -88,7 +88,7 @@ const I18N = {
     "projects.p1desc": "A customer website for a national cuisine restaurant, an admin & kitchen panel and a courier app — all in one system.",
     "projects.f1": "Online menu and ordering", "projects.f2": "Admin and kitchen dashboard", "projects.f3": "Separate app for couriers",
     "projects.f4": "Secure login with JWT", "projects.f5": "SEO & production-ready (Vercel + Render)",
-    "projects.demo": "Demo coming soon",
+    "projects.demo": "Live demo ↗",
     "projects.p2sub": "A Telegram bot to find and save music", "projects.p2desc": "A Telegram bot that finds and saves your favourite songs. Everything happens inside Telegram — nothing to install.", "projects.p2f1": "Search songs by name", "projects.p2f2": "Save your music", "projects.p2f3": "Fast and handy, right inside Telegram", "projects.p2tag": "Music", "projects.p2open": "Open the bot ↗", "projects.soon": "More projects coming soon...",
     "contact.title": "Contact", "contact.big": "Let's build something together!",
     "contact.text": "Got a project, an offer or just a question? Write to me — I'll definitely reply.",
@@ -422,3 +422,22 @@ form.addEventListener("input", (e) => e.target.parentElement.classList.remove("i
 document.getElementById("year").textContent = new Date().getFullYear();
 setLang(lang, false);
 runLoader();
+
+// ================== BOT DEMO: play "Shape of You" via official YouTube player ==================
+(() => {
+  const btn = document.getElementById("track-btn");
+  if (!btn) return;
+  const ico = document.getElementById("play-ico");
+  const wrap = document.getElementById("yt-wrap");
+  const eq = document.getElementById("eq");
+  btn.addEventListener("click", () => {
+    const on = !btn.classList.contains("playing");
+    btn.classList.toggle("playing", on);
+    eq.classList.toggle("on", on);
+    wrap.classList.toggle("on", on);
+    ico.textContent = on ? "❚❚" : "▶";
+    wrap.innerHTML = on
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/JGwWNGJdvx8?autoplay=1&rel=0" title="Ed Sheeran - Shape of You" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
+      : "";
+  });
+})();
