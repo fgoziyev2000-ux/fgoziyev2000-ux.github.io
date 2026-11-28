@@ -104,7 +104,7 @@ const I18N = {
   },
 };
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = false; // animatsiyalar har doim yoniq
 let lang = localStorage.getItem("lang") || "uz";
 if (!I18N[lang]) lang = "uz";
 

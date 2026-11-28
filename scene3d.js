@@ -2,7 +2,7 @@
 import * as THREE from "three";
 
 const host = document.getElementById("hero3d");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = false;
 
 if (host) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
