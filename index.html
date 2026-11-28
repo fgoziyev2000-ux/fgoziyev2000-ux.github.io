@@ -68,6 +68,7 @@
       </div>
 
       <div class="hero-right reveal">
+        <div class="hero3d" id="hero3d" aria-hidden="true"></div>
         <div class="terminal tilt">
           <div class="term-head">
             <span class="dot r"></span><span class="dot y"></span><span class="dot gr"></span>
@@ -120,7 +121,7 @@
           <div class="stats">
             <div class="stat"><b class="counter" data-to="15">0</b><span data-i18n="about.s1">yosh</span></div>
             <div class="stat"><b class="counter" data-to="12" data-suffix="+">0</b><span data-i18n="about.s2">texnologiya</span></div>
-            <div class="stat"><b class="counter" data-to="1" data-suffix="+">0</b><span data-i18n="about.s3">katta loyiha</span></div>
+            <div class="stat"><b class="counter" data-to="2" data-suffix="+">0</b><span data-i18n="about.s3">loyiha</span></div>
           </div>
         </div>
 
@@ -245,6 +246,41 @@
         </div>
       </article>
 
+      <article class="project reverse reveal">
+        <div class="project-visual tilt">
+          <div class="phone">
+            <div class="phone-head">
+              <span class="bot-ava">♪</span>
+              <span><b>Save &amp; Find</b><small>bot</small></span>
+            </div>
+            <div class="chat">
+              <div class="msg me">Shape of You</div>
+              <div class="msg bot typing-dots"><i></i><i></i><i></i></div>
+              <div class="msg bot track"><span class="play">▶</span><span><b>Shape of You</b><small>Ed Sheeran · 3:53</small></span></div>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <span class="project-tag">02</span>
+        </div>
+
+        <div class="project-info">
+          <h3>@saveand_findbot</h3>
+          <p class="project-sub" data-i18n="projects.p2sub">Musiqa topish va saqlash uchun Telegram bot</p>
+          <p data-i18n="projects.p2desc">Sevimli qo'shiqlaringizni topib, saqlab qo'yadigan Telegram bot. Hammasi Telegram ichida — hech qanday ilova o'rnatish shart emas.</p>
+          <ul class="features">
+            <li data-i18n="projects.p2f1">Qo'shiqni nomi bo'yicha qidirish</li>
+            <li data-i18n="projects.p2f2">Musiqalarni saqlab qo'yish</li>
+            <li data-i18n="projects.p2f3">Telegram ichida tez va qulay ishlaydi</li>
+          </ul>
+          <div class="tags">
+            <span>Telegram Bot API</span><span data-i18n="projects.p2tag">Musiqa</span>
+          </div>
+          <div class="project-links">
+            <a href="https://t.me/saveand_findbot" target="_blank" rel="noopener" class="btn btn-primary small" data-i18n="projects.p2open">Botni ochish ↗</a>
+          </div>
+        </div>
+      </article>
+
       <div class="soon reveal">
         <span class="caret">_</span> <span data-i18n="projects.soon">Yangi loyihalar tez orada...</span>
       </div>
@@ -314,5 +350,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+  <script type="module" src="scene3d.js"></script>
 </body>
 </html>

@@ -518,3 +518,74 @@ a.link-card:hover .lc-ic { transform: rotate(-12deg) scale(1.1); }
   .reveal { opacity: 1; transform: none; filter: none; }
 }
 .soon-btn { opacity: .6; cursor: default; }
+
+/* ===== 3D MOTION GRAPHICS ===== */
+.hero-right { perspective: 1200px; }
+.hero3d { position: absolute; inset: -12% -18%; z-index: 0; cursor: pointer; }
+.hero3d canvas { width: 100% !important; height: 100% !important; display: block; }
+.hero-right .terminal { width: min(330px, 80%); align-self: end; justify-self: start; margin-top: 200px; font-size: 12px; }
+.hero-right .term-body { font-size: 12px; padding: 16px; }
+.orbit { z-index: 3; }
+
+/* 3D scroll reveal */
+main { perspective: 1400px; }
+.reveal { transform: translateY(60px) rotateX(-22deg) translateZ(-120px); transform-origin: 50% 100%; }
+.reveal.in { transform: none; }
+.project.reveal { transform: translateY(80px) rotateY(-18deg) rotateX(10deg) translateZ(-200px); }
+.project.reverse.reveal { transform: translateY(80px) rotateY(18deg) rotateX(10deg) translateZ(-200px); }
+.project.reveal.in { transform: none; }
+.skill-box.reveal:nth-child(1) { transform: rotateY(35deg) translateX(-60px) translateZ(-150px); }
+.skill-box.reveal:nth-child(3) { transform: rotateY(-35deg) translateX(60px) translateZ(-150px); }
+.skill-box.reveal.in { transform: none; }
+
+/* 3D cube flip on section numbers */
+.sec-num { display: inline-block; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.sec-head.in .sec-num { animation: cubeflip 1.2s .2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cubeflip { from { transform: rotateX(-360deg) rotateY(180deg) scale(.4); opacity: 0; } }
+
+/* 3D marquee band */
+.marquee { transform: perspective(800px) rotateX(18deg) rotate(-1.5deg) scale(1.03); }
+
+/* project reverse */
+.project + .project { margin-top: 28px; }
+.project.reverse .project-visual { order: 2; }
+
+/* phone mock for bot */
+.phone {
+  width: min(300px, 100%); margin: 0 auto;
+  border-radius: 34px; padding: 14px;
+  background: #0a0d0a; border: 1px solid var(--line);
+  box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(57,255,136,.08);
+  transform: translateZ(30px);
+}
+.phone-head { display: flex; gap: 12px; align-items: center; padding: 8px 10px 14px; border-bottom: 1px solid var(--line); }
+.phone-head b { display: block; font-size: 15px; }
+.phone-head small { color: var(--neon); font-family: var(--mono); font-size: 11px; }
+.bot-ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--neon); color: #000; font-size: 20px; font-weight: 800; animation: spinY 4s linear infinite; }
+@keyframes spinY { to { transform: rotateY(360deg); } }
+.chat { display: grid; gap: 10px; padding: 16px 4px 6px; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; opacity: 0; animation: pop .5s forwards; }
+.msg.me { justify-self: end; background: var(--neon); color: #000; border-bottom-right-radius: 4px; animation-delay: .3s; }
+.msg.bot { justify-self: start; background: #151b16; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.typing-dots { display: flex; gap: 4px; animation: pop .4s .9s forwards, gone .3s 2.2s forwards; }
+.typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--neon); animation: dotj 1s infinite; }
+.typing-dots i:nth-child(2) { animation-delay: .15s; } .typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dotj { 50% { transform: translateY(-4px); } }
+@keyframes gone { to { opacity: 0; height: 0; padding: 0; margin: -5px 0; } }
+.msg.track { display: flex; gap: 10px; align-items: center; animation-delay: 2.4s; }
+.msg.track b { display: block; font-size: 14px; } .msg.track small { color: var(--muted); font-size: 11px; }
+.play { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--neon); color: #000; font-size: 12px; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.9) rotateX(40deg); } to { opacity: 1; transform: none; } }
+.eq { display: flex; gap: 4px; align-items: end; height: 34px; padding: 0 6px; opacity: 0; animation: pop .5s 2.8s forwards; }
+.eq i { flex: 1; background: linear-gradient(var(--neon-2), var(--neon)); border-radius: 3px; animation: eq 1s ease-in-out infinite alternate; }
+.eq i:nth-child(odd) { animation-duration: .7s; } .eq i:nth-child(3n) { animation-duration: 1.2s; }
+@keyframes eq { from { height: 15%; } to { height: 100%; } }
+
+@media (max-width: 980px) {
+  .project.reverse .project-visual { order: 0; }
+  .hero-right .terminal { margin-top: 220px; }
+}
+@media (max-width: 620px) {
+  .hero3d { inset: -5% -10%; }
+}
+.project:not(.in) .msg, .project:not(.in) .eq, .project:not(.in) .typing-dots { animation-play-state: paused; }
