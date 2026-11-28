@@ -517,3 +517,4 @@ a.link-card:hover .lc-ic { transform: rotate(-12deg) scale(1.1); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; filter: none; }
 }
+.soon-btn { opacity: .6; cursor: default; }
