@@ -15,6 +15,8 @@
   <canvas id="grid-bg" aria-hidden="true"></canvas>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cur-dot" aria-hidden="true"></div>
+  <div class="cur-ring" aria-hidden="true"><span class="cur-label"></span></div>
 
   <!-- Loader -->
   <div class="loader" id="loader">
@@ -283,7 +285,8 @@
           </div>
         </div>
 
-        <form class="form reveal" id="form">
+        <form class="form reveal" id="form" novalidate>
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="field">
             <input type="text" id="f-name" required placeholder=" " />
             <label for="f-name" data-i18n="contact.fName">Ismingiz</label>
@@ -296,8 +299,9 @@
             <textarea id="f-msg" rows="5" required placeholder=" "></textarea>
             <label for="f-msg" data-i18n="contact.fMsg">Xabaringiz</label>
           </div>
-          <button type="submit" class="btn btn-primary full magnetic"><span data-i18n="contact.send">Yuborish</span> <span class="arrow">→</span></button>
-          <p class="form-note" data-i18n="contact.note">Xabar email orqali yuboriladi.</p>
+          <button type="submit" class="btn btn-primary full magnetic" id="f-btn"><span class="btn-spin"></span><span data-i18n="contact.send">Yuborish</span> <span class="arrow">→</span></button>
+          <p class="form-note" data-i18n="contact.note">Xabaringiz to'g'ridan-to'g'ri Farruxning pochtasiga boradi.</p>
+          <div class="form-status" id="f-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </section>

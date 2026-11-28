@@ -409,6 +409,72 @@ a.link-card:hover .lc-ic { transform: rotate(-12deg) scale(1.1); }
 .to-top { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--neon); transition: .3s; }
 .to-top:hover { background: var(--neon); color: #000; transform: translateY(-4px); }
 
+/* ===== custom cursor ===== */
+@keyframes spin { to { transform: rotate(360deg); } }
+.cur-dot, .cur-ring { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor, body.has-cursor a, body.has-cursor button { cursor: none; }
+  body.has-cursor input, body.has-cursor textarea { cursor: text; }
+  .cur-dot, .cur-ring {
+    display: block; position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none; border-radius: 50%;
+    opacity: 0; transition: opacity .3s;
+  }
+  body.cursor-on .cur-dot, body.cursor-on .cur-ring { opacity: 1; }
+  .cur-dot {
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon);
+  }
+  .cur-ring {
+    width: 40px; height: 40px; margin: -20px 0 0 -20px;
+    border: 1.5px solid rgba(57,255,136,.7);
+    display: grid; place-items: center;
+    transition: opacity .3s, width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1),
+                margin .35s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s;
+  }
+  .cur-ring::before {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    border: 1px dashed rgba(57,255,136,.35);
+    animation: spin 6s linear infinite;
+  }
+  .cur-ring.hover {
+    width: 70px; height: 70px; margin: -35px 0 0 -35px;
+    background: rgba(57,255,136,.12); border-color: var(--neon);
+  }
+  .cur-ring.text { width: 4px; height: 30px; margin: -15px 0 0 -2px; border-radius: 3px; background: var(--neon); }
+  .cur-ring.text::before { display: none; }
+  .cur-ring.down { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: rgba(57,255,136,.3); }
+  .cur-label { font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--neon); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  .cur-ring.hover .cur-label { opacity: 1; }
+  .spark {
+    position: fixed; z-index: 9998; pointer-events: none;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--neon); box-shadow: 0 0 6px var(--neon);
+    animation: spark .7s ease-out forwards;
+  }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+  .burst {
+    position: fixed; z-index: 9998; pointer-events: none;
+    width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    border: 2px solid var(--neon);
+    animation: burst .6s ease-out forwards;
+  }
+  @keyframes burst { to { transform: scale(7); opacity: 0; } }
+}
+
+/* ===== form states ===== */
+.honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.field.invalid input, .field.invalid textarea { border-color: #ff5f57; animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.btn-spin { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(0,0,0,.25); border-top-color: #000; animation: spin .7s linear infinite; }
+#f-btn.sending { pointer-events: none; opacity: .8; }
+#f-btn.sending .btn-spin { display: inline-block; }
+#f-btn.sending .arrow { display: none; }
+.form-status { display: none; padding: 14px 16px; border-radius: 12px; font-size: 14px; }
+.form-status.ok { display: block; color: var(--neon); background: rgba(57,255,136,.08); border: 1px solid rgba(57,255,136,.4); animation: langFade .4s; }
+.form-status.err { display: block; color: #ff8a84; background: rgba(255,95,87,.08); border: 1px solid rgba(255,95,87,.4); animation: langFade .4s; }
+
 /* ===== reveal animation ===== */
 .reveal { opacity: 0; transform: translateY(40px); filter: blur(6px); transition: opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s; }
 .reveal.in { opacity: 1; transform: none; filter: none; }

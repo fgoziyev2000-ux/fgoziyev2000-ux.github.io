@@ -25,7 +25,8 @@ const I18N = {
     "contact.text": "Loyiha, taklif yoki shunchaki savolingiz bo'lsa — yozing. Albatta javob beraman.",
     "contact.phone": "Telefon", "contact.addr": "Manzil",
     "contact.fName": "Ismingiz", "contact.fContact": "Telefon yoki Telegram", "contact.fMsg": "Xabaringiz",
-    "contact.send": "Yuborish", "contact.note": "Xabar email orqali yuboriladi.",
+    "contact.send": "Yuborish", "contact.note": "Xabaringiz to'g'ridan-to'g'ri Farruxning pochtasiga boradi.",
+    "contact.ok": "✓ Xabaringiz yuborildi! Tez orada javob beraman.", "contact.err": "✕ Yuborilmadi. Internetni tekshirib, qayta urinib ko'ring yoki Telegram'da yozing.", "contact.required": "Iltimos, barcha maydonlarni to'ldiring.",
     "contact.subject": "Portfolio orqali xabar",
     "footer.made": "Kod va ❤ bilan yaratilgan",
     roles: ["Full-stack Developer", "React dasturchi", "Node.js backend", "Kelajakdagi Senior 🚀"],
@@ -57,7 +58,8 @@ const I18N = {
     "contact.text": "Есть проект, предложение или просто вопрос — пишите. Обязательно отвечу.",
     "contact.phone": "Телефон", "contact.addr": "Адрес",
     "contact.fName": "Ваше имя", "contact.fContact": "Телефон или Telegram", "contact.fMsg": "Сообщение",
-    "contact.send": "Отправить", "contact.note": "Сообщение отправляется по email.",
+    "contact.send": "Отправить", "contact.note": "Ваше сообщение придёт прямо на почту Фарруха.",
+    "contact.ok": "✓ Сообщение отправлено! Скоро отвечу.", "contact.err": "✕ Не удалось отправить. Проверьте интернет и попробуйте снова или напишите в Telegram.", "contact.required": "Пожалуйста, заполните все поля.",
     "contact.subject": "Сообщение с портфолио",
     "footer.made": "Сделано с кодом и ❤",
     roles: ["Full-stack разработчик", "React-разработчик", "Node.js бэкенд", "Будущий Senior 🚀"],
@@ -89,7 +91,8 @@ const I18N = {
     "contact.text": "Got a project, an offer or just a question? Write to me — I'll definitely reply.",
     "contact.phone": "Phone", "contact.addr": "Address",
     "contact.fName": "Your name", "contact.fContact": "Phone or Telegram", "contact.fMsg": "Your message",
-    "contact.send": "Send", "contact.note": "Your message is sent via email.",
+    "contact.send": "Send", "contact.note": "Your message goes straight to Farrux's inbox.",
+    "contact.ok": "✓ Message sent! I'll reply soon.", "contact.err": "✕ Couldn't send. Check your connection and try again, or message me on Telegram.", "contact.required": "Please fill in all fields.",
     "contact.subject": "Message from portfolio",
     "footer.made": "Made with code and ❤",
     roles: ["Full-stack Developer", "React Developer", "Node.js Backend", "Future Senior 🚀"],
@@ -308,16 +311,109 @@ function draw(t) {
 }
 requestAnimationFrame(draw);
 
-// ================== CONTACT FORM ==================
-document.getElementById("form").addEventListener("submit", (e) => {
+// ================== ANIMATED CURSOR ==================
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.body.classList.add("has-cursor");
+  const dot = document.querySelector(".cur-dot");
+  const ring = document.querySelector(".cur-ring");
+  const label = document.querySelector(".cur-label");
+  let rx = -100, ry = -100, lastSpark = 0;
+
+  window.addEventListener("pointermove", (e) => {
+    document.body.classList.add("cursor-on");
+    dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    const now = performance.now();
+    if (!reduceMotion && now - lastSpark > 40) {
+      lastSpark = now;
+      spawn("spark", e.clientX, e.clientY, { "--dx": (Math.random() - 0.5) * 30 + "px", "--dy": 10 + Math.random() * 20 + "px" }, 700);
+    }
+  });
+  document.addEventListener("pointerleave", () => document.body.classList.remove("cursor-on"));
+
+  // ring follows smoothly (lerp)
+  (function follow() {
+    rx += (mouse.x - rx) * 0.18;
+    ry += (mouse.y - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(follow);
+  })();
+
+  document.addEventListener("pointerover", (e) => {
+    const t = e.target;
+    const field = t.closest("input, textarea");
+    const hot = t.closest("a, button, .tilt, .lang-btn");
+    ring.classList.toggle("text", !!field);
+    ring.classList.toggle("hover", !field && !!hot);
+    label.textContent = hot && hot.target === "_blank" ? "↗" : "";
+  });
+  window.addEventListener("pointerdown", (e) => {
+    ring.classList.add("down");
+    if (!reduceMotion) spawn("burst", e.clientX, e.clientY, {}, 600);
+  });
+  window.addEventListener("pointerup", () => ring.classList.remove("down"));
+
+  function spawn(cls, x, y, vars, life) {
+    const el = document.createElement("span");
+    el.className = cls;
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    for (const k in vars) el.style.setProperty(k, vars[k]);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), life);
+  }
+}
+
+// ================== CONTACT FORM → Gmail (FormSubmit) ==================
+const form = document.getElementById("form");
+const fBtn = document.getElementById("f-btn");
+const fStatus = document.getElementById("f-status");
+
+function showStatus(type, key) {
+  fStatus.className = "form-status " + type;
+  fStatus.textContent = I18N[lang][key];
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = document.getElementById("f-name").value.trim();
-  const contact = document.getElementById("f-contact").value.trim();
-  const msg = document.getElementById("f-msg").value.trim();
-  const subject = encodeURIComponent(`${I18N[lang]["contact.subject"]} — ${name}`);
-  const body = encodeURIComponent(`${name}\n${contact}\n\n${msg}`);
-  window.location.href = `mailto:fgoziyev2000@gmail.com?subject=${subject}&body=${body}`;
+  if (form._honey.value) return; // bot
+  const fields = ["f-name", "f-contact", "f-msg"].map((id) => document.getElementById(id));
+  let ok = true;
+  fields.forEach((f) => {
+    const bad = !f.value.trim();
+    f.parentElement.classList.toggle("invalid", bad);
+    if (bad) ok = false;
+  });
+  if (!ok) return showStatus("err", "contact.required");
+
+  const [name, contact, msg] = fields.map((f) => f.value.trim());
+  fBtn.classList.add("sending");
+  fStatus.className = "form-status";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/fgoziyev2000@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `📩 ${I18N.uz["contact.subject"]}: ${name}`,
+        _template: "table",
+        _captcha: "false",
+        "Ism": name,
+        "Telefon / Telegram": contact,
+        "Xabar": msg,
+        "Sayt tili": lang.toUpperCase(),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false || data.success === "false") throw new Error(data.message || res.status);
+    form.reset();
+    showStatus("ok", "contact.ok");
+  } catch (err) {
+    console.error("Form error:", err);
+    showStatus("err", "contact.err");
+  } finally {
+    fBtn.classList.remove("sending");
+  }
 });
+form.addEventListener("input", (e) => e.target.parentElement.classList.remove("invalid"));
 
 // ================== INIT ==================
 document.getElementById("year").textContent = new Date().getFullYear();
